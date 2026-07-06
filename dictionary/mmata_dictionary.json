@@ -1,0 +1,36 @@
+{
+  "lexicon": {
+    "mmata": {
+      "type": "noun",
+      "meaning": "friend",
+      "tone": "informal"
+    },
+    "mnate": {
+      "type": "adjective",
+      "meaning": "good / okay / fine"
+    },
+    "dumela": {
+      "type": "greeting",
+      "meaning": "hello"
+    },
+    "ke": {
+      "type": "pronoun",
+      "meaning": "I"
+    },
+    "batla": {
+      "type": "verb",
+      "meaning": "want"
+    }
+  },
+
+  "context_markers": {
+    "o": {
+      "usage": "single entity",
+      "applies_to": [
+        "person",
+        "animal",
+        "object"
+      ]
+    }
+  }
+}
