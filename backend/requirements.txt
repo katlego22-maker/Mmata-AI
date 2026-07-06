@@ -27,6 +27,7 @@ cycler==0.12.1
 decorator==5.2.1
 executing==2.2.1
 Flask==3.1.2
+flask-cors==6.0.5
 fonttools==4.59.0
 frozenlist==1.8.0
 future==1.0.0
