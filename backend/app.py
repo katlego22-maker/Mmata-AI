@@ -1,3 +1,4 @@
+from brain import think
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 
@@ -12,9 +13,11 @@ def chat():
 
     user_message = data["message"]
 
+    reply = think(user_message)
+
     return jsonify({
-        "reply": f"Dumela! You said: {user_message}"
-    })
+    "reply": reply
+})
 
 
 if __name__ == "__main__":
