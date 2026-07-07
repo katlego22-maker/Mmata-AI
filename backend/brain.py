@@ -1,7 +1,55 @@
+from translator import (
+    translate_sentence,
+    translation_stats,
+    unknown_words
+)
+
+from memory import add_word, get_word
+
+
 def think(user_message):
 
     message = user_message.lower()
 
+    # -----------------------------
+    # Learning Mode
+    # -----------------------------
+    if message.startswith("teach "):
+
+        try:
+
+            lesson = message.replace("teach ", "", 1)
+
+            word, meaning = lesson.split("=", 1)
+
+            word = word.strip()
+            meaning = meaning.strip()
+
+            add_word(word, meaning)
+
+            return (
+                f"✅ Thank you!\n\n"
+                f"I've learned:\n"
+                f"{word} → {meaning}"
+            )
+
+        except ValueError:
+
+            return (
+                "Teaching format is:\n\n"
+                "teach word = meaning"
+            )
+
+    # -----------------------------
+    # Translation
+    # -----------------------------
+    translation = translate_sentence(user_message)
+    stats = translation_stats(user_message)
+    missing = unknown_words(user_message)
+
+    # -----------------------------
+    # Brain
+    # -----------------------------
     if "hello" in message or "dumela" in message:
         return "Dumela! 👋 Welcome to Mmata AI."
 
@@ -11,8 +59,26 @@ def think(user_message):
     elif "name" in message:
         return "My name is Mmata AI."
 
-    else:
+    elif stats["known"] == 0:
+
         return (
-            "I'm still learning. Soon I'll understand multiple "
-            "South African languages."
+            f"I don't know the word(s): {', '.join(missing)}.\n\n"
+            "Would you like to teach me their meaning?"
+        )
+
+    elif stats["unknown"] == 0:
+
+        return (
+            f"I understand your sentence.\n\n"
+            f"Translation:\n"
+            f"{translation}"
+        )
+
+    else:
+
+        return (
+            f"I partially understood your sentence.\n\n"
+            f"Translation:\n"
+            f"{translation}\n\n"
+            f"I still need to learn: {', '.join(missing)}."
         )

@@ -1,3 +1,5 @@
+from memory import get_word as get_learned_word
+
 import json
 from pathlib import Path
 
@@ -8,5 +10,13 @@ with open(dictionary_path, "r", encoding="utf-8") as file:
 
 
 def get_word(word):
+
+     # Check learned words first
+    learned = get_learned_word(word)
+
+    if learned:
+        return learned
+
+    # Otherwise use the official dictionary
 
     return DICTIONARY["lexicon"].get(word.lower())
