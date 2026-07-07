@@ -10,11 +10,16 @@ async function sendMessage() {
 
     if (message === "") return;
 
-    chatBox.innerHTML += `
-        <p><strong>You:</strong> ${message}</p>
-    `;
+    // User message
+    const userMessage = document.createElement("div");
+    userMessage.className = "message user-message";
+    userMessage.textContent = message;
+
+    chatBox.appendChild(userMessage);
 
     input.value = "";
+
+    chatBox.scrollTop = chatBox.scrollHeight;
 
     try {
 
@@ -34,20 +39,37 @@ async function sendMessage() {
 
         const data = await response.json();
 
-        chatBox.innerHTML += `
-            <p><strong>Mmata AI:</strong> ${data.reply}</p>
-        `;
+        // AI message
+        const botMessage = document.createElement("div");
+        botMessage.className = "message bot-message";
+        botMessage.textContent = "🤖 " + data.reply;
+
+        chatBox.appendChild(botMessage);
 
         chatBox.scrollTop = chatBox.scrollHeight;
 
     } catch (error) {
 
-        chatBox.innerHTML += `
-            <p><strong>Mmata AI:</strong> Connection failed.</p>
-        `;
+        const errorMessage = document.createElement("div");
+        errorMessage.className = "message bot-message";
+        errorMessage.textContent = "🤖 Connection failed.";
+
+        chatBox.appendChild(errorMessage);
+
+        chatBox.scrollTop = chatBox.scrollHeight;
 
         console.error(error);
 
     }
 
 }
+
+input.addEventListener("keypress", function(event) {
+
+    if (event.key === "Enter") {
+
+        sendMessage();
+
+    }
+
+});
