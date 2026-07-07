@@ -1,0 +1,280 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    background:#0f172a;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:100vh;
+
+}
+
+.container{
+
+    width:430px;
+
+    height:700px;
+
+    background:white;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    display:flex;
+
+    flex-direction:column;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+
+}
+
+/* ================= HEADER ================= */
+
+.header{
+
+    background:linear-gradient(135deg,#2563eb,#0ea5e9);
+
+    color:white;
+
+    text-align:center;
+
+    padding:25px;
+
+}
+
+.header h1{
+
+    margin-bottom:10px;
+
+}
+
+.header p{
+
+    opacity:.95;
+
+    font-size:15px;
+
+}
+
+/* ================= CHAT ================= */
+
+#chat-box{
+
+    height:250px;
+
+    overflow-y:auto;
+
+    padding:20px;
+
+    background:#f8fafc;
+
+    border-bottom:1px solid #e5e7eb;
+
+}
+
+.message{
+
+    max-width:75%;
+
+    padding:12px 16px;
+
+    margin:10px 0;
+
+    border-radius:18px;
+
+    word-wrap:break-word;
+
+    animation:fadeIn .3s ease-in;
+
+}
+
+.user-message{
+
+    background:#2563eb;
+
+    color:white;
+
+    margin-left:auto;
+
+    border-bottom-right-radius:5px;
+
+}
+
+.bot-message{
+
+    background:#e5e7eb;
+
+    color:#111827;
+
+    margin-right:auto;
+
+    border-bottom-left-radius:5px;
+
+}
+
+/* ================= INPUT ================= */
+
+.input-area{
+
+    display:flex;
+
+    gap:10px;
+
+    padding:15px;
+
+    border-top:1px solid #ddd;
+
+}
+
+#user-input{
+
+    flex:1;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    border:1px solid #ccc;
+
+    outline:none;
+
+}
+
+#user-input:focus{
+
+    border-color:#2563eb;
+
+}
+
+#send-btn{
+
+    width:60px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+}
+
+#send-btn:hover{
+
+    background:#1d4ed8;
+
+}
+
+/* ================= LEARNED WORDS ================= */
+
+h2{
+
+    margin:20px;
+
+    margin-bottom:10px;
+
+    color:#2563eb;
+
+    font-size:20px;
+
+}
+
+#words-list{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    padding:0 20px 20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+.word-card{
+
+    background:white;
+
+    border-left:5px solid #2563eb;
+
+    border-radius:15px;
+
+    padding:15px;
+
+    box-shadow:0 6px 15px rgba(0,0,0,.08);
+
+    transition:.25s;
+
+}
+
+.word-card:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 12px 25px rgba(0,0,0,.12);
+
+}
+
+.word-card h3{
+
+    color:#2563eb;
+
+    margin-bottom:10px;
+
+}
+
+.word-card p{
+
+    margin:8px 0;
+
+    color:#444;
+
+}
+
+.word-card small{
+
+    color:#777;
+
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(10px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
