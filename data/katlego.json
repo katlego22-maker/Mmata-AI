@@ -1,0 +1,18 @@
+{
+    "pizza": {
+        "type": "learned",
+        "meaning": "italian food"
+    },
+    "kelibile": {
+        "type": "learned",
+        "meaning": "i'm watching"
+    },
+    "bicycle": {
+        "type": "learned",
+        "meaning": "transport"
+    },
+    "laptop": {
+        "type": "learned",
+        "meaning": "computer"
+    }
+}
