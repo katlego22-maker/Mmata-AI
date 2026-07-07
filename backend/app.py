@@ -1,4 +1,5 @@
 from brain import think
+from memory import all_words
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 
@@ -16,8 +17,14 @@ def chat():
     reply = think(user_message)
 
     return jsonify({
-    "reply": reply
-})
+        "reply": reply
+    })
+
+
+@app.route("/words", methods=["GET"])
+def words():
+
+    return jsonify(all_words())
 
 
 if __name__ == "__main__":
