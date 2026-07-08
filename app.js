@@ -24,7 +24,7 @@ async function sendMessage() {
 
     try {
 
-        const response = await fetch("http://127.0.0.1:5000/chat", {
+        const response = await fetch("https://kobus-ai.onrender.com/chat", {
 
             method: "POST",
 
@@ -72,7 +72,7 @@ async function loadWords() {
 
     try {
 
-        const response = await fetch("http://127.0.0.1:5000/words");
+        const response = await fetch("https://kobus-ai.onrender.com/words");
 
         const words = await response.json();
 
