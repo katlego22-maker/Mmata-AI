@@ -1,13 +1,93 @@
+/* =====================================
+   RESET
+===================================== */
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
+    font-family:"Segoe UI",Arial,sans-serif;
 }
 
 body{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#7c3aed);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
 
-    background:#0f172a;
+/* =====================================
+   APP
+===================================== */
+
+.app{
+
+    width:430px;
+
+    height:90vh;
+
+    background:rgba(255,255,255,.12);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter:blur(18px);
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    border:1px solid rgba(255,255,255,.2);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.35);
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.header{
+
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+
+    color:white;
+
+    padding:22px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+.robot{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+    background:white;
+
+    color:#2563eb;
 
     display:flex;
 
@@ -15,193 +95,93 @@ body{
 
     align-items:center;
 
-    height:100vh;
+    font-size:30px;
 
 }
 
-.container{
+.logo h1{
 
-    width:430px;
+    font-size:24px;
 
-    height:700px;
+}
 
-    background:white;
+.logo p{
 
-    border-radius:20px;
+    font-size:13px;
 
-    overflow:hidden;
+    opacity:.9;
+
+}
+
+/* =====================================
+   ONLINE STATUS
+===================================== */
+
+.status{
 
     display:flex;
 
-    flex-direction:column;
+    align-items:center;
 
-    box-shadow:0 20px 40px rgba(0,0,0,.25);
+    gap:8px;
 
-}
-
-/* ================= HEADER ================= */
-
-.header{
-
-    background:linear-gradient(135deg,#2563eb,#0ea5e9);
-
-    color:white;
-
-    text-align:center;
-
-    padding:25px;
+    font-size:13px;
 
 }
 
-.header h1{
+.dot{
 
-    margin-bottom:10px;
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:#22c55e;
+
+    animation:pulse 1.5s infinite;
 
 }
 
-.header p{
+@keyframes pulse{
 
-    opacity:.95;
+    0%{
 
-    font-size:15px;
+        transform:scale(.9);
+
+        opacity:.7;
+
+    }
+
+    50%{
+
+        transform:scale(1.2);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:scale(.9);
+
+        opacity:.7;
+
+    }
 
 }
 
-/* ================= CHAT ================= */
+/* =====================================
+   CHAT
+===================================== */
 
 #chat-box{
 
-    height:250px;
-
-    overflow-y:auto;
+    flex:1;
 
     padding:20px;
 
-    background:#f8fafc;
-
-    border-bottom:1px solid #e5e7eb;
-
-}
-
-.message{
-
-    max-width:75%;
-
-    padding:12px 16px;
-
-    margin:10px 0;
-
-    border-radius:18px;
-
-    word-wrap:break-word;
-
-    animation:fadeIn .3s ease-in;
-
-}
-
-.user-message{
-
-    background:#2563eb;
-
-    color:white;
-
-    margin-left:auto;
-
-    border-bottom-right-radius:5px;
-
-}
-
-.bot-message{
-
-    background:#e5e7eb;
-
-    color:#111827;
-
-    margin-right:auto;
-
-    border-bottom-left-radius:5px;
-
-}
-
-/* ================= INPUT ================= */
-
-.input-area{
-
-    display:flex;
-
-    gap:10px;
-
-    padding:15px;
-
-    border-top:1px solid #ddd;
-
-}
-
-#user-input{
-
-    flex:1;
-
-    padding:12px;
-
-    border-radius:12px;
-
-    border:1px solid #ccc;
-
-    outline:none;
-
-}
-
-#user-input:focus{
-
-    border-color:#2563eb;
-
-}
-
-#send-btn{
-
-    width:60px;
-
-    border:none;
-
-    border-radius:12px;
-
-    background:#2563eb;
-
-    color:white;
-
-    font-size:20px;
-
-    cursor:pointer;
-
-}
-
-#send-btn:hover{
-
-    background:#1d4ed8;
-
-}
-
-/* ================= LEARNED WORDS ================= */
-
-h2{
-
-    margin:20px;
-
-    margin-bottom:10px;
-
-    color:#2563eb;
-
-    font-size:20px;
-
-}
-
-#words-list{
-
-    flex:1;
-
     overflow-y:auto;
-
-    padding:0 20px 20px;
 
     display:flex;
 
@@ -211,15 +191,163 @@ h2{
 
 }
 
+.message{
+
+    max-width:80%;
+
+    padding:15px;
+
+    border-radius:22px;
+
+    line-height:1.6;
+
+    animation:fade .35s ease;
+
+    word-wrap:break-word;
+
+}
+
+.user-message{
+
+    align-self:flex-end;
+
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+
+    color:white;
+
+    border-bottom-right-radius:6px;
+
+}
+
+.bot-message{
+
+    align-self:flex-start;
+
+    background:white;
+
+    color:#111827;
+
+    border-bottom-left-radius:6px;
+
+}
+
+/* =====================================
+   INPUT
+===================================== */
+
+.input-area{
+
+    display:flex;
+
+    gap:12px;
+
+    padding:18px;
+
+    background:white;
+
+}
+
+#user-input{
+
+    flex:1;
+
+    border:none;
+
+    outline:none;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    background:#f3f4f6;
+
+    font-size:15px;
+
+}
+
+#user-input:focus{
+
+    background:white;
+
+    box-shadow:0 0 0 2px #3b82f6;
+
+}
+
+#send-btn{
+
+    width:60px;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+
+    color:white;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+#send-btn:hover{
+
+    transform:scale(1.06);
+
+}
+
+/* =====================================
+   DICTIONARY
+===================================== */
+
+.dictionary{
+
+    background:#f8fafc;
+
+    padding:20px;
+
+    max-height:240px;
+
+    overflow:auto;
+
+}
+
+.section-title{
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    margin-bottom:15px;
+
+    color:#111827;
+
+}
+
+#words-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
 .word-card{
 
     background:white;
 
-    border-left:5px solid #2563eb;
+    border-radius:18px;
 
-    border-radius:15px;
+    padding:16px;
 
-    padding:15px;
+    border-left:6px solid #3b82f6;
 
     box-shadow:0 6px 15px rgba(0,0,0,.08);
 
@@ -231,41 +359,159 @@ h2{
 
     transform:translateY(-3px);
 
-    box-shadow:0 12px 25px rgba(0,0,0,.12);
-
 }
 
 .word-card h3{
 
     color:#2563eb;
 
-    margin-bottom:10px;
+    margin-bottom:6px;
 
 }
 
 .word-card p{
 
-    margin:8px 0;
+    color:#555;
 
-    color:#444;
+    margin-bottom:8px;
 
 }
 
 .word-card small{
 
-    color:#777;
+    display:inline-block;
+
+    background:#dcfce7;
+
+    color:#166534;
+
+    padding:5px 10px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:bold;
 
 }
 
-/* ================= ANIMATION ================= */
+/* =====================================
+   TYPING
+===================================== */
 
-@keyframes fadeIn{
+.typing{
+
+    display:flex;
+
+    gap:6px;
+
+    padding:0 20px 15px;
+
+}
+
+.typing span{
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:#3b82f6;
+
+    animation:bounce 1s infinite;
+
+}
+
+.typing span:nth-child(2){
+
+    animation-delay:.2s;
+
+}
+
+.typing span:nth-child(3){
+
+    animation-delay:.4s;
+
+}
+
+@keyframes bounce{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+}
+
+/* =====================================
+   LOADING
+===================================== */
+
+.loading{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:20px;
+
+}
+
+.spinner{
+
+    width:40px;
+
+    height:40px;
+
+    border:4px solid #ddd;
+
+    border-top:4px solid #2563eb;
+
+    border-radius:50%;
+
+    animation:spin .8s linear infinite;
+
+}
+
+@keyframes spin{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/* =====================================
+   UTILITIES
+===================================== */
+
+.hidden{
+
+    display:none;
+
+}
+
+@keyframes fade{
 
     from{
 
         opacity:0;
 
-        transform:translateY(10px);
+        transform:translateY(15px);
 
     }
 
@@ -276,5 +522,23 @@ h2{
         transform:translateY(0);
 
     }
+
+}
+
+/* =====================================
+   SCROLLBAR
+===================================== */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#94a3b8;
+
+    border-radius:10px;
 
 }

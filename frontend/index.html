@@ -1,66 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Kobus-AI</title>
+
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
-    <div class="container">
+<div class="app">
 
-        <div class="header">
+    <!-- ===========================
+         HEADER
+    ============================ -->
 
-            <h1>🤖 Kobus-AI</h1>
+    <header class="header">
 
-            <p>Your South African AI Assistant</p>
+        <div class="logo">
 
-        </div>
+            <div class="robot">
+                🤖
+            </div>
 
-        <div id="chat-box">
+            <div>
 
-            <div class="message bot-message">
-                🤖 Welcome to Kobus-AI! 👋<br><br>
+                <h1>Kobus-AI</h1>
 
-                I can:
-                <br>• Translate words
-                <br>• Learn new words
-                <br>• Remember what you teach me
-                <br><br>
+                <p>Your South African AI Assistant</p>
 
-                Try:
-                <br><strong>hello</strong>
-                <br>or
-                <br><strong>teach pizza = italian food</strong>
             </div>
 
         </div>
 
-        <div class="input-area">
+        <div class="status">
 
-            <input
-                type="text"
-                id="user-input"
-                placeholder="Ask Kobus-AI anything..."
-            >
+            <span class="dot"></span>
 
-            <button id="send-btn">
-                ➤
-            </button>
+            Online
 
         </div>
 
-        <h2>🧠 My Learned Words</h2>
+    </header>
+
+
+
+    <!-- ===========================
+         CHAT AREA
+    ============================ -->
+
+    <main id="chat-box">
+
+        <div class="message bot-message">
+
+            👋 Dumela!
+
+            <br><br>
+
+            I'm <strong>Kobus-AI</strong>.
+
+            <br><br>
+
+            I can:
+
+            <br>
+
+            • Translate sentences
+
+            <br>
+
+            • Learn new words
+
+            <br>
+
+            • Remember what you teach me
+
+            <br><br>
+
+            Try:
+
+            <br>
+
+            <strong>teach pizza = italian food</strong>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- Typing Indicator -->
+
+    <div id="typing-indicator" class="typing hidden">
+
+        <span></span>
+
+        <span></span>
+
+        <span></span>
+
+    </div>
+
+
+
+    <!-- Loading -->
+
+    <div id="loading-box" class="loading hidden">
+
+        <div class="spinner"></div>
+
+        <p>Waking up Kobus-AI...</p>
+
+    </div>
+
+
+
+    <!-- ===========================
+         INPUT
+    ============================ -->
+
+    <div class="input-area">
+
+        <input
+            type="text"
+            id="user-input"
+            placeholder="Ask Kobus-AI anything..."
+        >
+
+        <button id="send-btn">
+
+            ➤
+
+        </button>
+
+    </div>
+
+
+
+    <!-- ===========================
+         LEARNED WORDS
+    ============================ -->
+
+    <section class="dictionary">
+
+        <div class="section-title">
+
+            📚 My Learned Words
+
+        </div>
 
         <div id="words-list">
 
         </div>
 
-    </div>
+    </section>
 
-    <script src="app.js"></script>
+</div>
+
+<script src="app.js"></script>
 
 </body>
 </html>
