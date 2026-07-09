@@ -462,3 +462,127 @@ body{
     border:0;
 
 }
+
+/*=========================
+CHAT
+=========================*/
+
+.chat-area{
+
+    background:#eef2ff;
+
+    padding:30px;
+
+    overflow-y:auto;
+
+}
+
+.chat-messages{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:25px;
+
+}
+
+.message{
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+.avatar-circle{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#3b82f6,#7c3aed);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-size:24px;
+
+    flex-shrink:0;
+
+}
+
+.bubble{
+
+    background:white;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    max-width:520px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.bubble h3{
+
+    margin-bottom:10px;
+
+    color:#1e293b;
+
+}
+
+.bubble p{
+
+    color:#475569;
+
+    line-height:1.6;
+
+}
+
+.bubble strong{
+
+    color:#2563eb;
+
+}
+
+.bubble span{
+
+    display:block;
+
+    margin-top:15px;
+
+    color:#94a3b8;
+
+    font-size:12px;
+
+}
+
+.user{
+
+    justify-content:flex-end;
+
+}
+
+.user .bubble{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+.user .bubble span{
+
+    color:#dbeafe;
+
+}
