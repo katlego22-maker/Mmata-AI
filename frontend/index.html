@@ -17,145 +17,163 @@
 
 <div class="app">
 
-    <!-- ===========================
-         HEADER
-    ============================ -->
+    <aside class="sidebar">
+        <div class="logo-section">
 
-    <header class="header">
+    <div class="logo-circle">
 
-        <div class="logo">
-
-            <div class="robot">
-                🤖
-            </div>
-
-            <div>
-
-                <h1>Kobus-AI</h1>
-
-                <p>Your South African AI Assistant</p>
-
-            </div>
-
-        </div>
-
-        <div class="status">
-
-            <span class="dot"></span>
-
-            Online
-
-        </div>
-
-    </header>
-
-
-
-    <!-- ===========================
-         CHAT AREA
-    ============================ -->
-
-    <main id="chat-box">
-
-        <div class="message bot-message">
-
-            👋 Dumela!
-
-            <br><br>
-
-            I'm <strong>Kobus-AI</strong>.
-
-            <br><br>
-
-            I can:
-
-            <br>
-
-            • Translate sentences
-
-            <br>
-
-            • Learn new words
-
-            <br>
-
-            • Remember what you teach me
-
-            <br><br>
-
-            Try:
-
-            <br>
-
-            <strong>teach pizza = italian food</strong>
-
-        </div>
-
-    </main>
-
-
-
-    <!-- Typing Indicator -->
-
-    <div id="typing-indicator" class="typing hidden">
-
-        <span></span>
-
-        <span></span>
-
-        <span></span>
+        🤖
 
     </div>
 
+    <h2>Kobus AI</h2>
 
+    <p>South African AI</p>
 
-    <!-- Loading -->
+</div>
 
-    <div id="loading-box" class="loading hidden">
+<div class="online-status">
 
-        <div class="spinner"></div>
+    <span class="online-dot"></span>
 
-        <p>Waking up Kobus-AI...</p>
+    Online
+
+</div>
+
+<nav class="menu">
+
+    <div class="menu-item active">
+
+        💬 New Chat
 
     </div>
 
+    <div class="menu-item">
+
+        📚 Learned Words
+
+    </div>
+
+    <div class="menu-item">
+
+        📊 Statistics
+
+    </div>
+
+    <div class="menu-item">
+
+        ⚡ Quick Actions
+
+    </div>
+
+</nav>
+
+<div class="user-profile">
+
+    <div class="avatar">
+
+        👤
+
+    </div>
+
+    <div>
+
+        <strong>Katlego</strong>
+
+        <small>Developer</small>
+
+    </div>
+
+</div>
+
+    </aside>
 
 
-    <!-- ===========================
-         INPUT
-    ============================ -->
+    <main class="main-content">
 
-    <div class="input-area">
+        <header class="top-header">
+            <header class="top-header">
+
+    <div class="header-left">
+
+        <h1>Dumela, Katlego 👋</h1>
+
+        <p>Welcome back to Kobus-AI</p>
+
+    </div>
+
+    <div class="header-right">
 
         <input
             type="text"
-            id="user-input"
-            placeholder="Ask Kobus-AI anything..."
+            placeholder="Search..."
+            class="search-box"
         >
 
-        <button id="send-btn">
+        <label for="language-select" class="sr-only">
+            Choose language
+        </label>
 
-            ➤
+        <select id="language-select" class="language-select">
+
+            <option>🇿🇦 Sepedi</option>
+
+            <option>🇿🇦 Setswana</option>
+
+            <option>🇿🇦 isiZulu</option>
+
+            <option>🇬🇧 English</option>
+
+        </select>
+
+        <button class="theme-button">
+
+            ☀️
 
         </button>
 
     </div>
 
+</header>
+
+        </header>
 
 
-    <!-- ===========================
-         LEARNED WORDS
-    ============================ -->
+        <section class="chat-area">
 
-    <section class="dictionary">
+            Chat Area
 
-        <div class="section-title">
+        </section>
 
-            📚 My Learned Words
+
+        <section class="input-area">
+
+            Input Area
+
+        </section>
+
+    </main>
+
+
+    <section class="bottom-panel">
+
+        <div class="learned-words">
+
+            Learned Words
 
         </div>
 
-        <div id="words-list">
+
+        <div class="statistics">
+
+            Statistics
+
+        </div>
+
+
+        <div class="quick-actions">
+
+            Quick Actions
 
         </div>
 
