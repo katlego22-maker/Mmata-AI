@@ -1,147 +1,15 @@
-/* ==========================
-   RESET
-========================== */
-
+/* =========================================
+RESET
+============================================ */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Segoe UI", sans-serif;
 }
 
+html,
 body {
+  height: 100%;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background: #0f172a;
-
-  min-height: 100vh;
-
-  display: flex;
-
-  justify-content: center;
-
-  align-items: center;
-
-  padding: 20px;
-}
-/* ==========================
-   MAIN APP
-========================== */
-
-.app {
-  width: 1500px;
-
-  height: 900px;
-
-  background: white;
-
-  border-radius: 25px;
-
-  overflow: hidden;
-
-  display: grid;
-
-  grid-template-columns: 260px 1fr;
-
-  grid-template-rows: 1fr 220px;
-}
-/* ==========================
-   MAIN CONTENT
-========================== */
-
-.main-content {
-  display: grid;
-
-  grid-template-rows: 90px 1fr 90px;
-}
-/* ==========================
-   MENU
-========================== */
-
-.menu {
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 12px;
-}
-
-.menu-item {
-  padding: 15px;
-
-  border-radius: 12px;
-
-  cursor: pointer;
-
-  transition: 0.25s;
-}
-
-.menu-item:hover {
-  background: rgba(255, 255, 255, 0.15);
-}
-
-.active {
-  background: #2563eb;
-}
-
-.user-profile {
-  margin-top: auto;
-
-  display: flex;
-
-  gap: 15px;
-
-  align-items: center;
-
-  padding-top: 25px;
-
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.avatar {
-  width: 55px;
-
-  height: 55px;
-
-  border-radius: 50%;
-
-  background: #3b82f6;
-
-  display: flex;
-
-  justify-content: center;
-
-  align-items: center;
-
-  font-size: 24px;
-}
-
-.user-profile small {
-  display: block;
-
-  color: #cbd5e1;
-
-  margin-top: 4px;
-}
-
-/* ==========================
-   SCREEN READER ONLY
-========================== */
-
-.sr-only {
-  position: absolute;
-
-  width: 1px;
-
-  height: 1px;
-
-  padding: 0;
-
-  margin: -1px;
-
-  overflow: hidden;
-
-  clip: rect(0, 0, 0, 0);
-
-  white-space: nowrap;
-
-  border: 0;
 }
