@@ -1,0 +1,118 @@
+/*======================================
+WELCOME CARD
+======================================*/
+
+.welcome-card {
+  background: linear-gradient(135deg, #2563eb, #4f8dfd, #60a5fa);
+
+  color: white;
+
+  padding: 34px;
+
+  border-radius: 24px;
+
+  margin-bottom: 24px;
+
+  box-shadow: 0 20px 40px rgba(37, 99, 235, 0.22);
+
+  transition: 0.35s;
+
+  height: 300px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+}
+
+.welcome-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 24px 50px rgba(37, 99, 235, 0.35);
+}
+
+.welcome-text h2 {
+  font-size: 40px;
+
+  font-weight: 700;
+
+  margin-bottom: 8px;
+}
+
+.welcome-text p {
+  font-size: 18px;
+
+  opacity: 0.9;
+
+  margin-bottom: 28px;
+}
+.welcome-features {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 14px;
+
+  margin-bottom: 24px;
+}
+
+.welcome-features span {
+  background: rgba(255, 255, 255, 0.15);
+
+  -webkit-backdrop-filter: blur(10px);
+
+  backdrop-filter: blur(10px);
+
+  padding: 10px 16px;
+
+  border-radius: 999px;
+
+  font-size: 14px;
+
+  transition: 0.25s;
+}
+
+.welcome-features span:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+.welcome-examples {
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.welcome-examples strong {
+  margin-right: 6px;
+}
+
+.welcome-examples button {
+  border: none;
+
+  background: white;
+
+  color: #2563eb;
+
+  font-weight: 600;
+
+  padding: 10px 18px;
+
+  border-radius: 999px;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.welcome-examples button:hover {
+  transform: translateY(-3px) scale(1.04);
+
+  background: #eef5ff;
+
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}

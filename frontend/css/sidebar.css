@@ -1,0 +1,318 @@
+/* ==========================
+   SIDEBAR
+========================== */
+
+.sidebar {
+  background: #172554;
+
+  color: white;
+
+  padding: 30px;
+}
+/*==========================
+LEARNED WORDS PANEL
+==========================*/
+
+.learned-words {
+  background: white;
+
+  border-radius: 20px;
+
+  padding: 22px;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.panel-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 18px;
+}
+
+.panel-header a {
+  text-decoration: none;
+
+  color: #2563eb;
+
+  font-weight: 600;
+}
+
+.word-card {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 16px;
+
+  margin-bottom: 14px;
+
+  border-radius: 14px;
+
+  background: #f8fafc;
+
+  transition: 0.25s;
+}
+
+.word-card:hover {
+  transform: translateY(-2px);
+
+  background: #eef4ff;
+}
+
+.word-card strong {
+  display: block;
+
+  font-size: 17px;
+}
+
+.word-card p {
+  margin-top: 5px;
+
+  color: #64748b;
+}
+
+.tag {
+  background: #2563eb;
+
+  color: white;
+
+  padding: 6px 12px;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+}
+/*==========================
+STATISTICS
+==========================*/
+
+.statistics {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 18px;
+}
+
+.stat-card {
+  background: white;
+
+  padding: 25px;
+
+  border-radius: 18px;
+
+  text-align: center;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+
+  transition: 0.25s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-card h2 {
+  color: #2563eb;
+
+  font-size: 34px;
+
+  margin-bottom: 8px;
+}
+
+.stat-card p {
+  color: #64748b;
+}
+/*==========================
+QUICK ACTIONS
+==========================*/
+
+.quick-actions {
+  background: white;
+
+  border-radius: 20px;
+
+  padding: 22px;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.quick-actions h3 {
+  margin-bottom: 18px;
+}
+
+.actions-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 16px;
+}
+
+.action-card {
+  border: none;
+
+  background: #f8fafc;
+
+  border-radius: 16px;
+
+  padding: 22px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 12px;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+
+  font-size: 28px;
+}
+
+.action-card span {
+  font-size: 14px;
+
+  color: #334155;
+
+  font-weight: 600;
+}
+
+.action-card:hover {
+  background: #2563eb;
+
+  color: white;
+
+  transform: translateY(-4px);
+}
+
+.action-card:hover span {
+  color: white;
+}
+.logo-circle {
+  width: 110px;
+
+  height: 110px;
+
+  margin: 0 auto 18px;
+
+  overflow: hidden;
+
+  border-radius: 50%;
+
+  border: 4px solid #2563eb;
+
+  box-shadow:
+    0 0 18px rgba(37, 99, 235, 0.45),
+    0 0 45px rgba(37, 99, 235, 0.25);
+
+  transition: all 0.3s ease;
+}
+.avatar-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* ==========================
+   SIDEBAR CONTENT
+========================== */
+
+.sidebar {
+  display: flex;
+
+  flex-direction: column;
+}
+
+.logo-section {
+  text-align: center;
+}
+
+.logo-circle {
+  width: 90px;
+
+  height: 90px;
+
+  margin: auto;
+
+  border-radius: 50%;
+
+  background: linear-gradient(135deg, #3b82f6, #7c3aed);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-size: 40px;
+
+  margin-bottom: 20px;
+}
+
+.logo-section h2 {
+  margin-bottom: 8px;
+}
+
+.logo-section p {
+  color: #cbd5e1;
+}
+
+.online-status {
+  margin: 35px 0;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  font-size: 15px;
+}
+
+.online-dot {
+  width: 12px;
+
+  height: 12px;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+}
+/* ==========================
+   BOXES
+========================== */
+
+.learned-words {
+  background: #eef2ff;
+
+  padding: 25px;
+}
+
+.statistics {
+  background: #dbeafe;
+
+  padding: 25px;
+}
+
+.quick-actions {
+  background: #ede9fe;
+
+  padding: 25px;
+}
