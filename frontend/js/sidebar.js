@@ -4,7 +4,9 @@ menuItems.forEach(item => {
 
     item.addEventListener("click", () => {
 
-        menuItems.forEach(btn => btn.classList.remove("active"));
+        menuItems.forEach(menuItem => {
+            menuItem.classList.remove("active");
+        });
 
         item.classList.add("active");
 
