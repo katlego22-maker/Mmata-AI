@@ -3,17 +3,25 @@ const exampleButtons = document.querySelectorAll(".welcome-examples button");
 const messageInput = document.getElementById("messageInput");
 
 exampleButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    messageInput.value = button.textContent;
 
-    messageInput.focus();
+    button.addEventListener("click", () => {
 
-    messageInput.select();
-  });
+        messageInput.value = button.dataset.prompt;
+
+        messageInput.focus();
+
+        messageInput.select();
+
+    });
+
 });
 
 messageInput.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    messageInput.value = "";
-  }
+
+    if (event.key === "Escape") {
+
+        messageInput.value = "";
+
+    }
+
 });
