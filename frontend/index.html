@@ -132,9 +132,46 @@
           </div>
         </section>
 
-        <section class="chat-section"></section>
+        <section class="chat-section">
+          <div id="chatMessages" class="chat-messages">
+            <div class="message ai-message">
+              <div class="avatar-circle">
+                <img
+                  src="assets/Screenshot 2026-07-09 224221.png"
+                  alt="Kobus AI"
+                />
+              </div>
 
-        <section class="input-section"></section>
+              <div class="message-content">
+                <div class="message-bubble">
+                  <p>Dumela! 👋 I'm Kobus-AI. How can I help you today?</p>
+                </div>
+
+                <span class="message-time"> 10:30 </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="input-section">
+          <button class="icon-button" id="attachButton" title="Attach file">
+            📎
+          </button>
+
+          <input
+            id="messageInput"
+            class="message-input"
+            type="text"
+            placeholder="Ask Kobus-AI anything..."
+            autocomplete="off"
+          />
+
+          <button class="icon-button" id="voiceButton" title="Voice input">
+            🎤
+          </button>
+
+          <button class="send-button" id="sendButton" title="Send">➜</button>
+        </section>
       </main>
 
       <section class="bottom-panel"></section>
@@ -143,6 +180,8 @@
     <script src="js/sidebar.js"></script>
     <script src="js/header.js"></script>
     <script src="js/welcome.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/input.js"></script>
     <script src="js/app.js"></script>
   </body>
 </html>

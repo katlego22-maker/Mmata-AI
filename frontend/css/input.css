@@ -1,0 +1,85 @@
+/* ==========================
+   INPUT SECTION
+========================== */
+
+.input-section {
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+  padding: 20px 28px;
+
+  background: #ffffff;
+
+  border-top: 1px solid #e5e7eb;
+}
+.message-input {
+  flex: 1;
+
+  padding: 16px 22px;
+
+  border: none;
+
+  border-radius: 999px;
+
+  background: #f1f5f9;
+
+  font-size: 16px;
+
+  outline: none;
+
+  transition: 0.25s;
+}
+.message-input:focus {
+  background: #ffffff;
+
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+.icon-button {
+  width: 48px;
+
+  height: 48px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #eef2ff;
+
+  cursor: pointer;
+
+  font-size: 18px;
+
+  transition: 0.25s;
+}
+.icon-button:hover {
+  transform: scale(1.08);
+
+  background: #dbeafe;
+}
+.send-button {
+  width: 52px;
+
+  height: 52px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #2563eb;
+
+  color: white;
+
+  cursor: pointer;
+
+  font-size: 20px;
+
+  transition: 0.25s;
+}
+.send-button:hover {
+  transform: scale(1.08);
+
+  background: #1d4ed8;
+}
