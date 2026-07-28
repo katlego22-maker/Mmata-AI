@@ -75,24 +75,40 @@
         <header class="top-header">
           <div class="header-info">
             <h1>Kobus-AI</h1>
+
             <p>South African Language Assistant</p>
           </div>
 
           <div class="header-actions">
-            <input type="search" class="search-input" placeholder="Search..." />
+            <input
+              id="searchInput"
+              class="search-input"
+              type="search"
+              placeholder="Search..."
+            />
 
-            <label for="language-select" class="sr-only">
+            <label for="languageSelect" class="sr-only">
               Choose language
             </label>
 
-            <select id="language-select" class="language-select">
-              <option>🇿🇦 Setswana</option>
-              <option>🇿🇦 Sepedi</option>
-              <option>🇿🇦 isiZulu</option>
-              <option>🇬🇧 English</option>
+            <select id="languageSelect" class="language-select">
+              <option value="setswana">🇿🇦 Setswana</option>
+
+              <option value="sepedi">🇿🇦 Sepedi</option>
+
+              <option value="zulu">🇿🇦 isiZulu</option>
+
+              <option value="english">🇬🇧 English</option>
             </select>
 
-            <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+            <button
+              id="themeButton"
+              class="theme-toggle"
+              type="button"
+              aria-label="Toggle theme"
+            >
+              🌙
+            </button>
           </div>
         </header>
 

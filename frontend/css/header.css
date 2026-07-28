@@ -24,6 +24,7 @@
 }
 
 .search-input {
+  flex-shrink: 0;
   width: 260px;
   padding: 12px;
   border: 1px solid #d1d5db;

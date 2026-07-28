@@ -1,5 +1,9 @@
-const themeButton = document.querySelector(".theme-toggle");
+const themeButton = document.getElementById("themeButton");
 
-themeButton.addEventListener("click", () => {
+themeButton.addEventListener("click", toggleTheme);
+
+function toggleTheme() {
+
     console.log("Theme toggle clicked");
-});
+
+}
