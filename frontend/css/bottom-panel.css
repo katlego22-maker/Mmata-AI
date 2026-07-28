@@ -1,0 +1,193 @@
+/*======================================
+BOTTOM PANEL
+======================================*/
+
+.bottom-panel {
+  display: grid;
+
+  grid-template-columns: 2fr 1fr 1fr;
+
+  gap: 24px;
+
+  padding: 24px;
+
+  background: #f8fafc;
+}
+
+/*======================================
+COMMON PANEL
+======================================*/
+
+.learned-panel,
+.stats-panel,
+.actions-panel {
+  background: #ffffff;
+
+  border-radius: 20px;
+
+  padding: 22px;
+
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+}
+
+/*======================================
+HEADER
+======================================*/
+
+.panel-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 18px;
+}
+
+.panel-header a {
+  text-decoration: none;
+
+  color: #2563eb;
+
+  font-weight: 600;
+}
+
+/*======================================
+WORD CARD
+======================================*/
+
+.word-card {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 16px;
+
+  margin-bottom: 14px;
+
+  background: #f8fafc;
+
+  border-radius: 14px;
+
+  transition: 0.25s;
+}
+
+.word-card:hover {
+  background: #eef4ff;
+
+  transform: translateY(-2px);
+}
+
+.word-card p {
+  color: #64748b;
+
+  margin-top: 4px;
+}
+
+.word-tag {
+  background: #2563eb;
+
+  color: white;
+
+  padding: 6px 12px;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+}
+
+/*======================================
+STATISTICS
+======================================*/
+
+.stats-panel {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+.stat-card {
+  text-align: center;
+
+  padding: 20px;
+
+  border-radius: 16px;
+
+  background: #f8fafc;
+}
+
+.stat-card h2 {
+  font-size: 34px;
+
+  color: #2563eb;
+
+  margin-bottom: 8px;
+}
+
+.stat-card p {
+  color: #64748b;
+}
+
+/*======================================
+QUICK ACTIONS
+======================================*/
+
+.actions-panel h3 {
+  margin-bottom: 18px;
+}
+
+.actions-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 16px;
+}
+
+.action-card {
+  border: none;
+
+  border-radius: 16px;
+
+  padding: 22px;
+
+  background: #f8fafc;
+
+  cursor: pointer;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 12px;
+
+  font-size: 26px;
+
+  transition: 0.25s;
+}
+
+.action-card span {
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: #334155;
+}
+
+.action-card:hover {
+  background: #2563eb;
+
+  color: white;
+
+  transform: translateY(-4px);
+}
+
+.action-card:hover span {
+  color: white;
+}
