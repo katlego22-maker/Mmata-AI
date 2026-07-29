@@ -1,49 +1,54 @@
 const chatMessages = document.getElementById("chatMessages");
 
-/**
- * Returns current time
- */
-function getCurrentTime() {
-    const now = new Date();
+if (chatMessages) {
 
-    return now.toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-    });
-}
+    function getCurrentTime() {
 
-/**
- * Scroll chat to latest message
- */
-function scrollToBottom() {
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-}
+        const now = new Date();
 
-/**
- * Create a user message
- */
-function addUserMessage(text) {
+        return now.toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+        });
 
-    const message = document.createElement("div");
+    }
 
-    message.className = "message user-message";
+    function scrollToBottom() {
 
-    message.innerHTML = `
-        <div class="message-content">
+        chatMessages.scrollTop = chatMessages.scrollHeight;
 
-            <div class="message-bubble">
-                <p>${text}</p>
+    }
+
+    function addUserMessage(text) {
+
+        const message = document.createElement("div");
+
+        message.className = "message user-message";
+
+        message.innerHTML = `
+            <div class="message-content">
+
+                <div class="message-bubble">
+                    <p>${text}</p>
+                </div>
+
+                <span class="message-time">
+                    ${getCurrentTime()}
+                </span>
+
             </div>
+        `;
 
-            <span class="message-time">
-                ${getCurrentTime()}
-            </span>
+        chatMessages.appendChild(message);
 
-        </div>
-    `;
+        scrollToBottom();
 
-    chatMessages.appendChild(message);
+    }
 
-    scrollToBottom();
+    window.Chat = {
+        addUserMessage,
+        scrollToBottom,
+        getCurrentTime,
+    };
 
 }
