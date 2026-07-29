@@ -1,41 +1,43 @@
 const messageInput = document.getElementById("messageInput");
 const sendButton = document.getElementById("sendButton");
 
-/**
- * Send current message
- */
-function sendMessage() {
+if (messageInput && sendButton) {
 
-    const text = messageInput.value.trim();
+    /**
+     * Send current message
+     */
+    function sendMessage() {
 
-    if (text === "") {
-        return;
+        const text = messageInput.value.trim();
+
+        if (text === "") return;
+
+        window.Chat.addUserMessage(text);
+
+        messageInput.value = "";
+
+        messageInput.focus();
+
     }
 
-    addUserMessage(text);
+    /**
+     * Send button
+     */
+    sendButton.addEventListener("click", sendMessage);
 
-    messageInput.value = "";
+    /**
+     * Press Enter
+     */
+    messageInput.addEventListener("keydown", (event) => {
 
-    messageInput.focus();
+        if (event.key === "Enter") {
+
+            event.preventDefault();
+
+            sendMessage();
+
+        }
+
+    });
 
 }
-
-/**
- * Send button
- */
-sendButton.addEventListener("click", sendMessage);
-
-/**
- * Press Enter to send
- */
-messageInput.addEventListener("keydown", (event) => {
-
-    if (event.key === "Enter") {
-
-        event.preventDefault();
-
-        sendMessage();
-
-    }
-
-});
