@@ -173,92 +173,63 @@
       </main>
 
       <section class="bottom-panel">
-        <!-- Learned Words -->
         <section class="learned-panel">
           <div class="panel-header">
             <h3>📚 My Learned Words</h3>
 
-            <a href="#">View all</a>
+            <a href="#" id="viewWordsBtn">View all</a>
           </div>
 
-          <div class="word-card">
-            <div>
-              <strong>metsi</strong>
+          <div id="learnedWordsList">
+            <div class="word-card">...</div>
 
-              <p>Water</p>
-            </div>
+            <div class="word-card">...</div>
 
-            <span class="word-tag">Setswana</span>
-          </div>
-
-          <div class="word-card">
-            <div>
-              <strong>koloi</strong>
-
-              <p>Car</p>
-            </div>
-
-            <span class="word-tag">Setswana</span>
-          </div>
-
-          <div class="word-card">
-            <div>
-              <strong>lapa</strong>
-
-              <p>Family</p>
-            </div>
-
-            <span class="word-tag">Sepedi</span>
+            <div class="word-card">...</div>
           </div>
         </section>
 
-        <!-- Statistics -->
         <section class="stats-panel">
           <div class="stat-card">
-            <h2>23</h2>
+            <h2 id="wordsLearned">23</h2>
 
             <p>Words Learned</p>
           </div>
 
           <div class="stat-card">
-            <h2>6</h2>
+            <h2 id="languagesCount">6</h2>
 
             <p>Languages</p>
           </div>
 
           <div class="stat-card">
-            <h2>12</h2>
+            <h2 id="streakCount">12</h2>
 
             <p>Day Streak</p>
           </div>
         </section>
 
-        <!-- Quick Actions -->
         <section class="actions-panel">
           <h3>⚡ Quick Actions</h3>
 
           <div class="actions-grid">
-            <button class="action-card">
+            <button class="action-card" data-action="translate">
               🌍
-
               <span>Translate</span>
             </button>
 
-            <button class="action-card">
+            <button class="action-card" data-action="learn">
               📖
-
               <span>Learn</span>
             </button>
 
-            <button class="action-card">
+            <button class="action-card" data-action="speak">
               🎤
-
               <span>Speak</span>
             </button>
 
-            <button class="action-card">
+            <button class="action-card" data-action="quiz">
               🏆
-
               <span>Quiz</span>
             </button>
           </div>
@@ -271,6 +242,7 @@
     <script src="js/welcome.js"></script>
     <script src="js/chat.js"></script>
     <script src="js/input.js"></script>
+    <script src="js/bottom-panel.js"></script>
     <script src="js/app.js"></script>
   </body>
 </html>
