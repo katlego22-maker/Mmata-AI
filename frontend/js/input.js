@@ -1,3 +1,4 @@
+console.log("input.js loaded");
 const messageInput = document.getElementById("messageInput");
 const sendButton = document.getElementById("sendButton");
 
@@ -13,6 +14,8 @@ if (messageInput && sendButton) {
         if (text === "") return;
 
         window.Chat.addUserMessage(text);
+
+        window.AI.respond(text);
 
         messageInput.value = "";
 

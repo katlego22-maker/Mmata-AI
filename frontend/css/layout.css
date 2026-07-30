@@ -3,21 +3,23 @@ APP LAYOUT
 ============================================ */
 
 body {
+  min-height: 100vh;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   padding: 20px;
 }
 
 .app {
   width: 1500px;
-  height: 900px;
+  height: 95vh;
   background: #fff;
   border-radius: 24px;
-  overflow: hidden;
+  overflow: scroll;
   display: grid;
   grid-template-columns: 260px 1fr;
-  grid-template-rows: 1fr 220px;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
 }
 
@@ -25,8 +27,9 @@ body {
 MAIN CONTENT
 ============================================ */
 .main-content {
-  display: grid;
-  grid-template-rows: 90px auto 1fr 90px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   background: #f8fbff;
 }
 
