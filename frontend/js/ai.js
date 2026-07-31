@@ -1,36 +1,5 @@
 /**
  * ==========================================
- * KOBUS KNOWLEDGE BASE
- * ==========================================
- */
-
-const knowledge = {
-
-    hello: "Hello Katlego! 👋",
-
-    hi: "Hi Katlego! 👋",
-
-    "how are you":
-        "I'm doing well. Thanks for asking!",
-
-    "who are you":
-        "I'm Kobus-AI, your South African Language Assistant.",
-
-    "translate metsi":
-        '"Metsi" means "Water". 💧',
-
-    help: `I can currently help with:
-
-• Greetings
-• Basic translations
-• Learning words
-
-More features are coming soon.`
-
-};
-
-/**
- * ==========================================
  * GENERATE AI RESPONSE
  * ==========================================
  */
@@ -47,7 +16,7 @@ function respond(userMessage) {
 
         window.Chat.addAIMessage(reply);
 
-    }, 1500);
+    }, 1200);
 
 }
 
@@ -63,7 +32,79 @@ function getReply(userMessage) {
         .toLowerCase()
         .trim();
 
-    return knowledge[message] || "Sorry, I'm still learning that. 😊";
+    /* ==========================
+       TEACH NEW WORD
+    ========================== */
+
+    if (message.startsWith("teach ")) {
+
+        const parts = message.split(" ");
+
+        if (parts.length >= 3) {
+
+            const word = parts[1];
+
+            const meaning = parts.slice(2).join(" ");
+
+            window.Knowledge.translations[word] = meaning;
+
+            return `✅ I learned:\n\n${word} → ${meaning}`;
+
+        }
+
+        return "Usage:\nteach <word> <meaning>";
+
+    }
+
+    /* ==========================
+       GREETINGS
+    ========================== */
+
+    if (window.Knowledge.greetings[message]) {
+
+        return window.Knowledge.greetings[message];
+
+    }
+
+    /* ==========================
+       QUESTIONS
+    ========================== */
+
+    if (window.Knowledge.questions[message]) {
+
+        return window.Knowledge.questions[message];
+
+    }
+
+    /* ==========================
+       COMMANDS
+    ========================== */
+
+    if (window.Knowledge.commands[message]) {
+
+        return window.Knowledge.commands[message];
+
+    }
+
+    /* ==========================
+       TRANSLATION
+    ========================== */
+
+    if (message.startsWith("translate ")) {
+
+        const word = message.replace("translate ", "").trim();
+
+        if (window.Knowledge.translations[word]) {
+
+            return `"${word}" means "${window.Knowledge.translations[word]}".`;
+
+        }
+
+        return `I don't know the word "${word}" yet.`;
+
+    }
+
+    return "Sorry, I'm still learning that. 😊";
 
 }
 
@@ -74,5 +115,7 @@ function getReply(userMessage) {
  */
 
 window.AI = {
+
     respond,
+
 };
