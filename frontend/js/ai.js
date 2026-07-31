@@ -1,13 +1,45 @@
 /**
- * Generate AI response
+ * ==========================================
+ * KOBUS KNOWLEDGE BASE
+ * ==========================================
  */
+
+const knowledge = {
+
+    hello: "Hello Katlego! 👋",
+
+    hi: "Hi Katlego! 👋",
+
+    "how are you":
+        "I'm doing well. Thanks for asking!",
+
+    "who are you":
+        "I'm Kobus-AI, your South African Language Assistant.",
+
+    "translate metsi":
+        '"Metsi" means "Water". 💧',
+
+    help: `I can currently help with:
+
+• Greetings
+• Basic translations
+• Learning words
+
+More features are coming soon.`
+
+};
+
+/**
+ * ==========================================
+ * GENERATE AI RESPONSE
+ * ==========================================
+ */
+
 function respond(userMessage) {
 
     window.Chat.addTypingIndicator();
 
-    const message = userMessage.toLowerCase().trim();
-
-    let reply = getReply(message);
+    const reply = getReply(userMessage);
 
     setTimeout(() => {
 
@@ -20,41 +52,27 @@ function respond(userMessage) {
 }
 
 /**
- * Decide what Kobus should say
+ * ==========================================
+ * GET AI REPLY
+ * ==========================================
  */
-function getReply(message) {
 
-    if (message === "hello" || message === "hi") {
+function getReply(userMessage) {
 
-        return "Hello Katlego! 👋";
+    const message = userMessage
+        .toLowerCase()
+        .trim();
 
-    }
-
-    if (message === "how are you") {
-
-        return "I'm doing great! How can I help you today?";
-
-    }
-
-    if (message === "who are you") {
-
-        return "I'm Kobus-AI, your South African language assistant.";
-
-    }
-
-    if (message === "translate metsi") {
-
-        return "\"Metsi\" means Water 💧";
-
-    }
-
-    return "I'm still learning. 😊";
+    return knowledge[message] || "Sorry, I'm still learning that. 😊";
 
 }
 
 /**
- * Expose AI
+ * ==========================================
+ * EXPOSE AI
+ * ==========================================
  */
+
 window.AI = {
     respond,
 };
