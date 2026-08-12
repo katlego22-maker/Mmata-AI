@@ -20,5 +20,11 @@
         "meaning": "water",
         "learned_at": "2026-08-12",
         "language": "Setswana"
+    },
+    "ntlo": {
+        "type": "learned",
+        "meaning": "house",
+        "learned_at": "2026-08-12",
+        "language": "Setswana"
     }
 }
