@@ -14,5 +14,11 @@
     "laptop": {
         "type": "learned",
         "meaning": "computer"
+    },
+    "metsi": {
+        "type": "learned",
+        "meaning": "water",
+        "learned_at": "2026-08-12",
+        "language": "Setswana"
     }
 }

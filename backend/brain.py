@@ -14,18 +14,58 @@ def think(user_message):
     # -----------------------------
     # Learning Mode
     # -----------------------------
+
     if message.startswith("teach "):
 
         try:
 
-            lesson = message.replace("teach ", "", 1)
+            lesson = user_message.replace("teach ", "", 1).strip()
+
+            # ---------------------------------
+            # New format:
+            # teach word = meaning | language
+            # ---------------------------------
+
+            if "|" in lesson:
+
+                word_part, language = lesson.split("|", 1)
+
+                word, meaning = word_part.split("=", 1)
+
+                word = word.strip()
+
+                meaning = meaning.strip()
+
+                language = language.strip()
+
+                add_word(
+                    word,
+                    meaning,
+                    language
+                )
+
+                return (
+                    f"✅ Thank you!\n\n"
+                    f"I've learned:\n"
+                    f"{word} → {meaning}\n\n"
+                    f"Language: {language}"
+                )
+
+            # ---------------------------------
+            # Old format:
+            # teach word = meaning
+            # ---------------------------------
 
             word, meaning = lesson.split("=", 1)
 
             word = word.strip()
+
             meaning = meaning.strip()
 
-            add_word(word, meaning)
+            add_word(
+                word,
+                meaning
+            )
 
             return (
                 f"✅ Thank you!\n\n"
@@ -37,32 +77,45 @@ def think(user_message):
 
             return (
                 "Teaching format is:\n\n"
-                "teach word = meaning"
+                "teach word = meaning\n\n"
+                "or:\n\n"
+                "teach word = meaning | language"
             )
 
     # -----------------------------
     # Translation
     # -----------------------------
+
     translation = translate_sentence(user_message)
+
     stats = translation_stats(user_message)
+
     missing = unknown_words(user_message)
 
     # -----------------------------
     # Brain
     # -----------------------------
+
     if "hello" in message or "dumela" in message:
+
         return "Dumela! 👋 Welcome to Mmata AI."
 
     elif "how are you" in message:
-        return "Ke teng! I'm doing well. How can I help you today?"
+
+        return (
+            "Ke teng! I'm doing well. "
+            "How can I help you today?"
+        )
 
     elif "name" in message:
+
         return "My name is Mmata AI."
 
     elif stats["known"] == 0:
 
         return (
-            f"I don't know the word(s): {', '.join(missing)}.\n\n"
+            f"I don't know the word(s): "
+            f"{', '.join(missing)}.\n\n"
             "Would you like to teach me their meaning?"
         )
 
@@ -80,5 +133,6 @@ def think(user_message):
             f"I partially understood your sentence.\n\n"
             f"Translation:\n"
             f"{translation}\n\n"
-            f"I still need to learn: {', '.join(missing)}."
+            f"I still need to learn: "
+            f"{', '.join(missing)}."
         )
