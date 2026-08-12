@@ -1,121 +1,110 @@
+console.log("ai.js loaded");
+
 /**
- * ==========================================
- * GENERATE AI RESPONSE
- * ==========================================
+ * Flask backend URL
  */
+const API_URL = "http://127.0.0.1:5000";
 
-function respond(userMessage) {
+/**
+ * Send a message to the Flask backend
+ */
+async function getAIResponse(message) {
+    try {
+        const response = await fetch(`${API_URL}/chat`, {
+            method: "POST",
 
-    window.Chat.addTypingIndicator();
+            headers: {
+                "Content-Type": "application/json",
+            },
 
-    const reply = getReply(userMessage);
+            body: JSON.stringify({
+                message: message,
+            }),
+        });
 
-    setTimeout(() => {
+        if (!response.ok) {
+            throw new Error(`Server returned ${response.status}`);
+        }
 
-        window.Chat.removeTypingIndicator();
+        const data = await response.json();
 
-        window.Chat.addAIMessage(reply);
+        return data.reply;
 
-    }, 1200);
+    } catch (error) {
+
+        console.error("AI request failed:", error);
+
+        return "Sorry, I couldn't connect to Kobus-AI right now.";
+    }
+}
+
+/**
+ * Show typing indicator
+ */
+function showTypingIndicator() {
+
+    if (window.Chat && window.Chat.showTyping) {
+        window.Chat.showTyping();
+    }
 
 }
 
 /**
- * ==========================================
- * GET AI REPLY
- * ==========================================
+ * Hide typing indicator
  */
+function hideTypingIndicator() {
 
-function getReply(userMessage) {
-
-    const message = userMessage
-        .toLowerCase()
-        .trim();
-
-    /* ==========================
-       TEACH NEW WORD
-    ========================== */
-
-    if (message.startsWith("teach ")) {
-
-        const parts = message.split(" ");
-
-        if (parts.length >= 3) {
-
-            const word = parts[1];
-
-            const meaning = parts.slice(2).join(" ");
-
-            window.Knowledge.translations[word] = meaning;
-
-            return `✅ I learned:\n\n${word} → ${meaning}`;
-
-        }
-
-        return "Usage:\nteach <word> <meaning>";
-
+    if (window.Chat && window.Chat.hideTyping) {
+        window.Chat.hideTyping();
     }
-
-    /* ==========================
-       GREETINGS
-    ========================== */
-
-    if (window.Knowledge.greetings[message]) {
-
-        return window.Knowledge.greetings[message];
-
-    }
-
-    /* ==========================
-       QUESTIONS
-    ========================== */
-
-    if (window.Knowledge.questions[message]) {
-
-        return window.Knowledge.questions[message];
-
-    }
-
-    /* ==========================
-       COMMANDS
-    ========================== */
-
-    if (window.Knowledge.commands[message]) {
-
-        return window.Knowledge.commands[message];
-
-    }
-
-    /* ==========================
-       TRANSLATION
-    ========================== */
-
-    if (message.startsWith("translate ")) {
-
-        const word = message.replace("translate ", "").trim();
-
-        if (window.Knowledge.translations[word]) {
-
-            return `"${word}" means "${window.Knowledge.translations[word]}".`;
-
-        }
-
-        return `I don't know the word "${word}" yet.`;
-
-    }
-
-    return "Sorry, I'm still learning that. 😊";
 
 }
 
 /**
- * ==========================================
- * EXPOSE AI
- * ==========================================
+ * Send user message to Flask and display AI response
  */
+async function respond(message) {
 
+    if (!message || message.trim() === "") {
+        return;
+    }
+
+    showTypingIndicator();
+
+    try {
+
+        const reply = await getAIResponse(message);
+
+        hideTypingIndicator();
+
+        if (window.Chat && window.Chat.addAIMessage) {
+
+            window.Chat.addAIMessage(reply);
+
+        } else {
+
+            console.error("Chat.addAIMessage is not available.");
+
+        }
+
+    } catch (error) {
+
+        hideTypingIndicator();
+
+        console.error("AI response error:", error);
+
+    }
+
+}
+
+/**
+ * Expose AI functions globally
+ */
 window.AI = {
-
+    getAIResponse,
     respond,
-
+    showTypingIndicator,
+    hideTypingIndicator,
 };
+
+console.log("AI module ready:", window.AI);
