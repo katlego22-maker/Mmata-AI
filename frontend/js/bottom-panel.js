@@ -1,18 +1,18 @@
 console.log("bottom-panel.js loaded");
 
-/**
- * Flask backend
- */
 const BACKEND_URL = "http://127.0.0.1:5000";
 
-/**
- * Learned words container
- */
 const learnedWordsList = document.getElementById("learnedWordsList");
 
-/**
- * Render learned words
- */
+const wordsLearnedElement = document.getElementById("wordsLearned");
+const languagesCountElement = document.getElementById("languagesCount");
+const streakCountElement = document.getElementById("streakCount");
+
+
+/* =========================================
+   LEARNED WORDS
+========================================= */
+
 function renderLearnedWords(words) {
 
     if (!learnedWordsList) {
@@ -44,6 +44,7 @@ function renderLearnedWords(words) {
         wordCard.innerHTML = `
             <div>
                 <strong>${word}</strong>
+
                 <p>${data.meaning}</p>
             </div>
 
@@ -58,9 +59,11 @@ function renderLearnedWords(words) {
 
 }
 
-/**
- * Load learned words from Flask
- */
+
+/* =========================================
+   LOAD LEARNED WORDS
+========================================= */
+
 async function loadLearnedWords() {
 
     try {
@@ -95,9 +98,62 @@ async function loadLearnedWords() {
 
 }
 
-/**
- * View all learned words
- */
+
+/* =========================================
+   LOAD STATISTICS
+========================================= */
+
+async function loadStatistics() {
+
+    try {
+
+        const response = await fetch(`${BACKEND_URL}/stats`);
+
+        if (!response.ok) {
+            throw new Error(`Server returned ${response.status}`);
+        }
+
+        const stats = await response.json();
+
+        console.log("Statistics received:", stats);
+
+
+        if (wordsLearnedElement) {
+
+            wordsLearnedElement.textContent =
+                stats.wordsLearned;
+
+        }
+
+
+        if (languagesCountElement) {
+
+            languagesCountElement.textContent =
+                stats.languagesCount;
+
+        }
+
+
+        if (streakCountElement) {
+
+            streakCountElement.textContent =
+                stats.streakCount;
+
+        }
+
+    } catch (error) {
+
+        console.error("Failed to load statistics:", error);
+
+    }
+
+}
+
+
+/* =========================================
+   VIEW ALL WORDS
+========================================= */
+
 const viewWordsBtn = document.getElementById("viewWordsBtn");
 
 if (viewWordsBtn) {
@@ -112,17 +168,29 @@ if (viewWordsBtn) {
 
 }
 
-/**
- * Load words when page starts
- */
+
+/* =========================================
+   INITIAL LOAD
+========================================= */
+
 loadLearnedWords();
 
-/**
- * Expose functions for other modules
- */
+loadStatistics();
+
+
+/* =========================================
+   PUBLIC MODULE
+========================================= */
+
 window.LearnedWords = {
+
     loadLearnedWords,
+
     renderLearnedWords,
+
+    loadStatistics,
+
 };
+
 
 console.log("Learned Words module ready.");
