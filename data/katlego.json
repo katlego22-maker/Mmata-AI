@@ -26,5 +26,11 @@
         "meaning": "house",
         "learned_at": "2026-08-12",
         "language": "Setswana"
+    },
+    "koloi": {
+        "type": "learned",
+        "meaning": "car",
+        "learned_at": "2026-08-13",
+        "language": "Setswana"
     }
 }

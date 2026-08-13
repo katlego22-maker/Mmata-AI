@@ -9,7 +9,7 @@ from memory import add_word, get_word
 
 def think(user_message):
 
-    message = user_message.lower()
+    message = user_message.lower().strip()
 
     # -----------------------------
     # Learning Mode
@@ -83,7 +83,44 @@ def think(user_message):
             )
 
     # -----------------------------
-    # Translation
+    # Explicit Translation Mode
+    # -----------------------------
+
+    if message.startswith("translate "):
+
+        sentence = user_message[len("translate "):].strip()
+
+        if not sentence:
+
+            return (
+                "🌍 Please give me a word or sentence "
+                "to translate."
+            )
+
+        translation = translate_sentence(sentence)
+
+        stats = translation_stats(sentence)
+
+        if stats["unknown"] == 0:
+
+            return (
+                f"🌍 Translation:\n\n"
+                f"{translation}"
+            )
+
+        else:
+
+            missing = unknown_words(sentence)
+
+            return (
+                f"🌍 Translation:\n\n"
+                f"{translation}\n\n"
+                f"⚠️ I don't know yet: "
+                f"{', '.join(missing)}"
+            )
+
+    # -----------------------------
+    # Normal Translation
     # -----------------------------
 
     translation = translate_sentence(user_message)

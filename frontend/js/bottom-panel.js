@@ -2,11 +2,17 @@ console.log("bottom-panel.js loaded");
 
 const BACKEND_URL = "http://127.0.0.1:5000";
 
-const learnedWordsList = document.getElementById("learnedWordsList");
+const learnedWordsList =
+    document.getElementById("learnedWordsList");
 
-const wordsLearnedElement = document.getElementById("wordsLearned");
-const languagesCountElement = document.getElementById("languagesCount");
-const streakCountElement = document.getElementById("streakCount");
+const wordsLearnedElement =
+    document.getElementById("wordsLearned");
+
+const languagesCountElement =
+    document.getElementById("languagesCount");
+
+const streakCountElement =
+    document.getElementById("streakCount");
 
 
 /* =========================================
@@ -16,13 +22,21 @@ const streakCountElement = document.getElementById("streakCount");
 function renderLearnedWords(words) {
 
     if (!learnedWordsList) {
-        console.error("learnedWordsList not found.");
+
+        console.error(
+            "learnedWordsList not found."
+        );
+
         return;
     }
 
+
     learnedWordsList.innerHTML = "";
 
-    const wordEntries = Object.entries(words);
+
+    const wordEntries =
+        Object.entries(words);
+
 
     if (wordEntries.length === 0) {
 
@@ -35,25 +49,41 @@ function renderLearnedWords(words) {
         return;
     }
 
+
     wordEntries.forEach(([word, data]) => {
 
-        const wordCard = document.createElement("div");
+        const wordCard =
+            document.createElement("div");
 
-        wordCard.className = "word-card";
+
+        wordCard.className =
+            "word-card";
+
 
         wordCard.innerHTML = `
             <div>
+
                 <strong>${word}</strong>
 
                 <p>${data.meaning}</p>
+
             </div>
 
             <span class="word-tag">
-                ${data.type === "learned" ? "Learned" : "Known"}
+
+                ${
+                    data.type === "learned"
+                        ? "Learned"
+                        : "Known"
+                }
+
             </span>
         `;
 
-        learnedWordsList.appendChild(wordCard);
+
+        learnedWordsList.appendChild(
+            wordCard
+        );
 
     });
 
@@ -68,21 +98,41 @@ async function loadLearnedWords() {
 
     try {
 
-        const response = await fetch(`${BACKEND_URL}/words`);
+        const response =
+            await fetch(
+                `${BACKEND_URL}/words`
+            );
+
 
         if (!response.ok) {
-            throw new Error(`Server returned ${response.status}`);
+
+            throw new Error(
+                `Server returned ${response.status}`
+            );
+
         }
 
-        const words = await response.json();
 
-        console.log("Learned words received:", words);
+        const words =
+            await response.json();
+
+
+        console.log(
+            "Learned words received:",
+            words
+        );
+
 
         renderLearnedWords(words);
 
+
     } catch (error) {
 
-        console.error("Failed to load learned words:", error);
+        console.error(
+            "Failed to load learned words:",
+            error
+        );
+
 
         if (learnedWordsList) {
 
@@ -107,15 +157,29 @@ async function loadStatistics() {
 
     try {
 
-        const response = await fetch(`${BACKEND_URL}/stats`);
+        const response =
+            await fetch(
+                `${BACKEND_URL}/stats`
+            );
+
 
         if (!response.ok) {
-            throw new Error(`Server returned ${response.status}`);
+
+            throw new Error(
+                `Server returned ${response.status}`
+            );
+
         }
 
-        const stats = await response.json();
 
-        console.log("Statistics received:", stats);
+        const stats =
+            await response.json();
+
+
+        console.log(
+            "Statistics received:",
+            stats
+        );
 
 
         if (wordsLearnedElement) {
@@ -143,7 +207,10 @@ async function loadStatistics() {
 
     } catch (error) {
 
-        console.error("Failed to load statistics:", error);
+        console.error(
+            "Failed to load statistics:",
+            error
+        );
 
     }
 
@@ -154,19 +221,158 @@ async function loadStatistics() {
    VIEW ALL WORDS
 ========================================= */
 
-const viewWordsBtn = document.getElementById("viewWordsBtn");
+const viewWordsBtn =
+    document.getElementById(
+        "viewWordsBtn"
+    );
+
 
 if (viewWordsBtn) {
 
-    viewWordsBtn.addEventListener("click", (event) => {
+    viewWordsBtn.addEventListener(
+        "click",
+        (event) => {
 
-        event.preventDefault();
+            event.preventDefault();
 
-        loadLearnedWords();
+            loadLearnedWords();
 
-    });
+        }
+    );
 
 }
+
+
+/* =========================================
+   QUICK ACTIONS
+========================================= */
+
+const actionButtons =
+    document.querySelectorAll(
+        ".action-card"
+    );
+
+
+actionButtons.forEach((button) => {
+
+    button.addEventListener(
+        "click",
+        () => {
+
+            const action =
+                button.dataset.action;
+
+
+            /* ---------------------------------
+               TRANSLATE
+            --------------------------------- */
+
+            if (action === "translate") {
+
+                if (window.Chat &&
+                    window.Chat.addAIMessage) {
+
+                    window.Chat.addAIMessage(
+                        "🌍 Translation mode is ready. " +
+                        "Type a sentence and start it with " +
+                        "\"translate\"."
+                    );
+
+                }
+
+
+                const messageInput =
+                    document.getElementById(
+                        "messageInput"
+                    );
+
+
+                if (messageInput) {
+
+                    messageInput.value =
+                        "translate ";
+
+                    messageInput.focus();
+
+                }
+
+            }
+
+
+            /* ---------------------------------
+               LEARN
+            --------------------------------- */
+
+            if (action === "learn") {
+
+                if (window.Chat &&
+                    window.Chat.addAIMessage) {
+
+                    window.Chat.addAIMessage(
+                        "📚 Learning mode is ready. " +
+                        "Use: teach word = meaning | language"
+                    );
+
+                }
+
+
+                const messageInput =
+                    document.getElementById(
+                        "messageInput"
+                    );
+
+
+                if (messageInput) {
+
+                    messageInput.value =
+                        "teach ";
+
+                    messageInput.focus();
+
+                }
+
+            }
+
+
+            /* ---------------------------------
+               SPEAK
+            --------------------------------- */
+
+            if (action === "speak") {
+
+                if (window.Chat &&
+                    window.Chat.addAIMessage) {
+
+                    window.Chat.addAIMessage(
+                        "🎤 Voice input will be added soon."
+                    );
+
+                }
+
+            }
+
+
+            /* ---------------------------------
+               QUIZ
+            --------------------------------- */
+
+            if (action === "quiz") {
+
+                if (window.Chat &&
+                    window.Chat.addAIMessage) {
+
+                    window.Chat.addAIMessage(
+                        "🏆 Quiz mode will be added soon."
+                    );
+
+                }
+
+            }
+
+        }
+    );
+
+});
 
 
 /* =========================================
@@ -193,4 +399,6 @@ window.LearnedWords = {
 };
 
 
-console.log("Learned Words module ready.");
+console.log(
+    "Learned Words module ready."
+);
