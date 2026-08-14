@@ -1,7 +1,18 @@
 console.log("chat.js loaded");
-const chatMessages = document.getElementById("chatMessages");
+
+const chatMessages =
+    document.getElementById("chatMessages");
+
+const chatSection =
+    document.querySelector(".chat-section");
+
 
 if (chatMessages) {
+
+
+    /* =========================================
+       CURRENT TIME
+    ========================================= */
 
     function getCurrentTime() {
 
@@ -14,17 +25,46 @@ if (chatMessages) {
 
     }
 
+
+    /* =========================================
+       SCROLL CHAT TO CURRENT MESSAGE
+    ========================================= */
+
     function scrollToBottom() {
 
-        chatMessages.scrollTop = chatMessages.scrollHeight;
+        if (chatSection) {
+
+            chatSection.scrollTo({
+                top: chatSection.scrollHeight,
+                behavior: "smooth"
+            });
+
+            return;
+        }
+
+
+        /* Fallback */
+
+        chatMessages.scrollTo({
+            top: chatMessages.scrollHeight,
+            behavior: "smooth"
+        });
 
     }
 
+
+    /* =========================================
+       ADD USER MESSAGE
+    ========================================= */
+
     function addUserMessage(text) {
 
-        const message = document.createElement("div");
+        const message =
+            document.createElement("div");
 
-        message.className = "message user-message";
+        message.className =
+            "message user-message";
+
 
         message.innerHTML = `
             <div class="message-content">
@@ -40,109 +80,182 @@ if (chatMessages) {
             </div>
         `;
 
+
         chatMessages.appendChild(message);
 
-        scrollToBottom();
+
+        /*
+         * Wait for the browser to render
+         * the new message before scrolling.
+         */
+
+        requestAnimationFrame(() => {
+
+            scrollToBottom();
+
+        });
 
     }
 
-    /**
- * Create an AI message
- */
-function addAIMessage(text) {
 
-    const message = document.createElement("div");
+    /* =========================================
+       ADD AI MESSAGE
+    ========================================= */
 
-    message.className = "message ai-message";
+    function addAIMessage(text) {
 
-    message.innerHTML = `
-        <div class="avatar-circle">
-            <img
-                src="assets/Screenshot 2026-07-09 224221.png"
-                alt="Kobus AI"
-            />
-        </div>
+        const message =
+            document.createElement("div");
 
-        <div class="message-content">
+        message.className =
+            "message ai-message";
 
-            <div class="message-bubble">
-                <p>${text}</p>
-            </div>
 
-            <span class="message-time">
-                ${getCurrentTime()}
-            </span>
+        message.innerHTML = `
+            <div class="avatar-circle">
 
-        </div>
-    `;
-
-    chatMessages.appendChild(message);
-
-    scrollToBottom();
-
-}
-
-/**
- * Show typing indicator
- */
-function addTypingIndicator() {
-
-    const typing = document.createElement("div");
-
-    typing.className = "message ai-message";
-
-    typing.id = "typingIndicator";
-
-    typing.innerHTML = `
-        <div class="avatar-circle">
-
-            <img
-                src="assets/Screenshot 2026-07-09 224221.png"
-                alt="Kobus AI"
-            />
-
-        </div>
-
-        <div class="message-content">
-
-            <div class="message-bubble">
-
-                <p>Typing...</p>
+                <img
+                    src="assets/Screenshot 2026-07-09 224221.png"
+                    alt="Kobus AI"
+                />
 
             </div>
 
-        </div>
-    `;
+            <div class="message-content">
 
-    chatMessages.appendChild(typing);
+                <div class="message-bubble">
+                    <p>${text}</p>
+                </div>
 
-    scrollToBottom();
+                <span class="message-time">
+                    ${getCurrentTime()}
+                </span>
 
-}
+            </div>
+        `;
 
-/**
- * Remove typing indicator
- */
-function removeTypingIndicator() {
 
-    const typing = document.getElementById("typingIndicator");
+        chatMessages.appendChild(message);
 
-    if (typing) {
 
-        typing.remove();
+        requestAnimationFrame(() => {
+
+            scrollToBottom();
+
+        });
 
     }
 
+
+    /* =========================================
+       SHOW TYPING INDICATOR
+    ========================================= */
+
+    function addTypingIndicator() {
+
+        const existingTyping =
+            document.getElementById(
+                "typingIndicator"
+            );
+
+
+        if (existingTyping) {
+
+            return;
+
+        }
+
+
+        const typing =
+            document.createElement("div");
+
+        typing.className =
+            "message ai-message";
+
+        typing.id =
+            "typingIndicator";
+
+
+        typing.innerHTML = `
+            <div class="avatar-circle">
+
+                <img
+                    src="assets/Screenshot 2026-07-09 224221.png"
+                    alt="Kobus AI"
+                />
+
+            </div>
+
+            <div class="message-content">
+
+                <div class="message-bubble">
+
+                    <p>Typing...</p>
+
+                </div>
+
+            </div>
+        `;
+
+
+        chatMessages.appendChild(typing);
+
+
+        requestAnimationFrame(() => {
+
+            scrollToBottom();
+
+        });
+
+    }
+
+
+    /* =========================================
+       REMOVE TYPING INDICATOR
+    ========================================= */
+
+    function removeTypingIndicator() {
+
+        const typing =
+            document.getElementById(
+                "typingIndicator"
+            );
+
+
+        if (typing) {
+
+            typing.remove();
+
+        }
+
+    }
+
+
+    /* =========================================
+       PUBLIC CHAT MODULE
+    ========================================= */
+
+    window.Chat = {
+
+        addUserMessage,
+
+        addAIMessage,
+
+        addTypingIndicator,
+
+        removeTypingIndicator,
+
+        scrollToBottom,
+
+        getCurrentTime,
+
+    };
+
+
 }
 
-   window.Chat = {
-    addUserMessage,
-    addAIMessage,
-    addTypingIndicator,
-    removeTypingIndicator,
-    scrollToBottom,
-    getCurrentTime,
-};
 
-}
-console.log(window.Chat);
+console.log(
+    "Chat module ready:",
+    window.Chat
+);

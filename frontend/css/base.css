@@ -1,15 +1,132 @@
 /* =========================================
-RESET
+   RESET
 ============================================ */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* =========================================
+   THEME VARIABLES
+============================================ */
+
+/* Light mode */
+
+:root {
+  --page-background: #e2e8f0;
+
+  --surface: #ffffff;
+
+  --surface-secondary: #f8fbff;
+
+  --surface-tertiary: #f8fafc;
+
+  --text-primary: #0f172a;
+
+  --text-secondary: #64748b;
+
+  --text-muted: #94a3b8;
+
+  --border: #e5e7eb;
+
+  --sidebar-background: #172554;
+
+  --input-background: #f1f5f9;
+
+  --input-focus-background: #ffffff;
+
+  --icon-button-background: #eef2ff;
+
+  --icon-button-hover: #dbeafe;
+
+  --message-ai-background: #ffffff;
+
+  --message-ai-text: #1e293b;
+
+  --scrollbar-thumb: #cbd5e1;
+
+  --scrollbar-hover: #94a3b8;
+}
+
+/* =========================================
+   DARK MODE VARIABLES
+============================================ */
+
+body.dark-mode {
+  --page-background: #020617;
+
+  --surface: #0f172a;
+
+  --surface-secondary: #111827;
+
+  --surface-tertiary: #0f172a;
+
+  --text-primary: #f8fafc;
+
+  --text-secondary: #cbd5e1;
+
+  --text-muted: #94a3b8;
+
+  --border: #334155;
+
+  --sidebar-background: #020617;
+
+  --input-background: #1e293b;
+
+  --input-focus-background: #1e293b;
+
+  --icon-button-background: #1e293b;
+
+  --icon-button-hover: #334155;
+
+  --message-ai-background: #1e293b;
+
+  --message-ai-text: #f8fafc;
+
+  --scrollbar-thumb: #475569;
+
+  --scrollbar-hover: #64748b;
+}
+
+/* =========================================
+   HTML / BODY
+============================================ */
+
 html,
 body {
-  height: 100%g;
+  height: 100%;
+
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background: #0f172a;
+
+  background: var(--page-background);
+
+  color: var(--text-primary);
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+/* =========================================
+   ACCESSIBILITY
+============================================ */
+
+.sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+
+  border: 0;
 }

@@ -11,10 +11,19 @@
 
   padding: 20px 28px;
 
-  background: #ffffff;
+  background: var(--surface);
 
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--border);
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
 }
+
+/* ==========================
+   MESSAGE INPUT
+========================== */
+
 .message-input {
   flex: 1;
 
@@ -24,19 +33,31 @@
 
   border-radius: 999px;
 
-  background: #f1f5f9;
+  background: var(--input-background);
+
+  color: var(--text-primary);
 
   font-size: 16px;
 
   outline: none;
 
-  transition: 0.25s;
+  transition: 0.25s ease;
 }
+
+.message-input::placeholder {
+  color: var(--text-muted);
+}
+
 .message-input:focus {
-  background: #ffffff;
+  background: var(--input-focus-background);
 
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
+
+/* ==========================
+   ICON BUTTONS
+========================== */
+
 .icon-button {
   width: 48px;
 
@@ -46,19 +67,27 @@
 
   border-radius: 50%;
 
-  background: #eef2ff;
+  background: var(--icon-button-background);
+
+  color: var(--text-primary);
 
   cursor: pointer;
 
   font-size: 18px;
 
-  transition: 0.25s;
+  transition: 0.25s ease;
 }
+
 .icon-button:hover {
   transform: scale(1.08);
 
-  background: #dbeafe;
+  background: var(--icon-button-hover);
 }
+
+/* ==========================
+   SEND BUTTON
+========================== */
+
 .send-button {
   width: 52px;
 
@@ -70,16 +99,41 @@
 
   background: #2563eb;
 
-  color: white;
+  color: #ffffff;
 
   cursor: pointer;
 
   font-size: 20px;
 
-  transition: 0.25s;
+  transition: 0.25s ease;
 }
+
 .send-button:hover {
   transform: scale(1.08);
 
   background: #1d4ed8;
+}
+
+/* ==========================
+   DARK MODE
+========================== */
+
+body.dark-mode .message-input {
+  background: #1e293b;
+
+  color: #f8fafc;
+}
+
+body.dark-mode .message-input:focus {
+  background: #1e293b;
+}
+
+body.dark-mode .icon-button {
+  background: #1e293b;
+
+  color: #f8fafc;
+}
+
+body.dark-mode .icon-button:hover {
+  background: #334155;
 }

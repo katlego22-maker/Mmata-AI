@@ -1,5 +1,5 @@
 /* =========================================
-APP LAYOUT
+   APP LAYOUT
 ============================================ */
 
 body {
@@ -10,57 +10,96 @@ body {
   align-items: center;
 
   padding: 20px;
+
+  background: var(--page-background);
 }
+
+/* =========================================
+   APP CONTAINER
+============================================ */
 
 .app {
   width: 1600px;
   height: 95vh;
-  background: #fff;
+
+  background: var(--surface);
+
   border-radius: 24px;
+
   overflow-y: auto;
   overflow-x: hidden;
+
   display: grid;
+
   grid-template-columns: 260px 1fr;
+
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 /* =========================================
-MAIN CONTENT
+   MAIN CONTENT
 ============================================ */
+
 .main-content {
   display: flex;
+
   flex-direction: column;
+
   min-height: 0;
-  background: #f8fbff;
+
+  background: var(--surface-secondary);
+
+  color: var(--text-primary);
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
 /* =========================================
-PLACEHOLDERS
+   MAIN SECTIONS
 ============================================ */
+
 .sidebar {
-  background: #172554;
+  background: var(--sidebar-background);
 }
 
 .top-header {
-  background: #fff;
-  border-bottom: 1px solid #e5e7eb;
+  background: var(--surface);
+
+  border-bottom: 1px solid var(--border);
 }
 
 .welcome-section {
-  background: #f8fbff;
+  background: var(--surface-secondary);
 }
 
 .chat-section {
-  background: #eef4ff;
+  background: var(--surface-tertiary);
 }
 
 .input-section {
-  background: #fff;
-  border-top: 1px solid #e5e7eb;
+  background: var(--surface);
+
+  border-top: 1px solid var(--border);
 }
 
 .bottom-panel {
   grid-column: 1 / 3;
-  background: #f5f7fb;
-  border-top: 1px solid #f5f7fb;
+
+  background: var(--surface-secondary);
+
+  border-top: 1px solid var(--border);
+}
+
+/* =========================================
+   DARK MODE APP SHADOW
+============================================ */
+
+body.dark-mode .app {
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
 }

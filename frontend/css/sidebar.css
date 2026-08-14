@@ -3,16 +3,24 @@
 =================================== */
 
 .sidebar {
-  background: #172554;
+  background: var(--sidebar-background);
 
-  color: white;
+  color: #ffffff;
 
   display: flex;
 
   flex-direction: column;
 
   padding: 28px;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
 }
+
+/* ===================================
+   LOGO
+=================================== */
 
 .logo-section {
   text-align: center;
@@ -46,11 +54,17 @@
   font-size: 36px;
 
   margin-bottom: 8px;
+
+  color: #ffffff;
 }
 
 .logo-section p {
   color: #cbd5e1;
 }
+
+/* ===================================
+   ONLINE STATUS
+=================================== */
 
 .online-status {
   display: flex;
@@ -72,6 +86,10 @@
   background: #22c55e;
 }
 
+/* ===================================
+   SIDEBAR MENU
+=================================== */
+
 .sidebar-menu {
   display: flex;
 
@@ -85,7 +103,7 @@
 
   background: transparent;
 
-  color: white;
+  color: #ffffff;
 
   display: flex;
 
@@ -101,7 +119,7 @@
 
   font-size: 16px;
 
-  transition: 0.25s;
+  transition: 0.25s ease;
 }
 
 .menu-item:hover {
@@ -111,6 +129,10 @@
 .menu-item.active {
   background: #2563eb;
 }
+
+/* ===================================
+   USER PROFILE
+=================================== */
 
 .user-profile {
   margin-top: auto;
@@ -128,6 +150,7 @@
 
 .user-avatar {
   flex-shrink: 0;
+
   width: 54px;
 
   height: 54px;
@@ -151,4 +174,20 @@
   margin-top: 4px;
 
   color: #cbd5e1;
+}
+
+/* ===================================
+   DARK MODE
+=================================== */
+
+body.dark-mode .sidebar {
+  background: #020617;
+}
+
+body.dark-mode .menu-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+body.dark-mode .user-profile {
+  border-top-color: rgba(255, 255, 255, 0.12);
 }
